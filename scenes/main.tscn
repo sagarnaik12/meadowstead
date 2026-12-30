@@ -1,0 +1,81 @@
+[gd_scene load_steps=11 format=3 uid="uid://pixelworldassetsmain"]
+
+[ext_resource type="Script" path="res://scripts/meadow_env.gd" id="1_meadow"]
+[ext_resource type="Script" path="res://scripts/camera_rig.gd" id="2_camrig"]
+[ext_resource type="Script" path="res://scripts/nature_builder.gd" id="3_nature"]
+[ext_resource type="Script" path="res://scripts/nature_hud.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/game_state.gd" id="5_state"]
+[ext_resource type="Script" path="res://scripts/thumbnail_baker.gd" id="6_thumb"]
+[ext_resource type="Script" path="res://scripts/world_cues.gd" id="7_cues"]
+[ext_resource type="Script" path="res://scripts/title_screen.gd" id="8_title"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.28, 0.62, 0.94, 1)
+sky_horizon_color = Color(0.84, 0.94, 0.96, 1)
+ground_bottom_color = Color(0.42, 0.56, 0.30, 1)
+ground_horizon_color = Color(0.80, 0.89, 0.78, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.45
+tonemap_mode = 2
+fog_enabled = false
+
+[node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.848048, -0.340407, 0.406024, 0, 0.766044, 0.642788, -0.529919, -0.545115, 0.649642, -18, 28, 18)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 1.05
+shadow_enabled = true
+
+[node name="GameState" type="Node" parent="."]
+script = ExtResource("5_state")
+
+[node name="ThumbnailBaker" type="Node" parent="."]
+script = ExtResource("6_thumb")
+
+[node name="MeadowEnv" type="Node3D" parent="."]
+script = ExtResource("1_meadow")
+
+[node name="WorldCues" type="Node3D" parent="."]
+script = ExtResource("7_cues")
+
+[node name="CameraRig" type="Node3D" parent="." node_paths=PackedStringArray("camera")]
+script = ExtResource("2_camrig")
+camera = NodePath("Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+projection = 1
+current = true
+size = 22.0
+near = 0.5
+far = 260.0
+
+[node name="NatureBuilder" type="Node3D" parent="." node_paths=PackedStringArray("camera_rig", "hud", "meadow_env", "game_state", "world_cues", "thumbnail_baker", "title_screen", "world_env", "sun_light")]
+script = ExtResource("3_nature")
+camera_rig = NodePath("../CameraRig")
+hud = NodePath("../NatureHUD")
+meadow_env = NodePath("../MeadowEnv")
+game_state = NodePath("../GameState")
+world_cues = NodePath("../WorldCues")
+thumbnail_baker = NodePath("../ThumbnailBaker")
+title_screen = NodePath("../TitleScreen")
+world_env = NodePath("../WorldEnvironment")
+sun_light = NodePath("../DirectionalLight3D")
+
+[node name="NatureHUD" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("4_hud")
+
+[node name="TitleScreen" type="CanvasLayer" parent="."]
+layer = 20
+script = ExtResource("8_title")

@@ -1,0 +1,33 @@
+# Godot 4 generated files
+.godot/
+*.tmp
+*.log
+override.cfg
+
+# Build / export outputs
+android/
+builds/
+export/
+*.apk
+*.aab
+*.pck
+*.exe
+
+# Unused duplicate format folders & hidden legacy Blender assets
+FBX/
+FBX (Unity)/
+OBJ/
+Textures/
+assets/
+
+# Third-party UI pack excluded from Git (license forbids redistribution)
+ui/cozy_ui/
+
+# Asset pack preview images
+Preview_*.jpg
+Preview_*.jpg.import
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
